@@ -1,0 +1,92 @@
+<div class="bg-light min-vh-100 py-4">
+  <div class="container" style="max-width: 900px;">
+
+    <!-- Breadcrumb Dashboard Link back button -->
+    <div class="mb-3">
+      <a routerLink="/vehicle/all" class="text-primary text-decoration-none small fw-semibold">
+        ← Back to Dashboard
+      </a>
+    </div>
+
+    <!-- Styled Form Container Card -->
+    <div class="bg-white border rounded shadow-sm overflow-hidden">
+      
+      <!-- Primary Tone Colored Strip Header -->
+      <div class="bg-dark text-white p-4">
+        <h5 class="fw-bold mb-1">Enter New Record</h5>
+      </div>
+
+      <!-- Form Inputs Container -->
+      <div class="p-4 bg-white">
+        <form [formGroup]="vehicleForm" (ngSubmit)="onSubmit()" novalidate>
+          <div class="row g-3">
+
+            <!-- Vehicle Number Field -->
+            <div class="col-md-6">
+              <label for="vehicleNumber" class="form-label text-muted small fw-bold text-uppercase mb-1">Vehicle Registration Number</label>
+              <input type="text" id="vehicleNumber" class="form-control form-control-sm border-secondary-subtle" formControlName="vehicleNumber" placeholder="e.g. MH 01 AB 1234"
+                     [class.is-invalid]="vehicleForm.get('vehicleNumber')?.invalid && vehicleForm.get('vehicleNumber')?.touched">
+              <div class="invalid-feedback small">A valid vehicle registration profile number is required.</div>
+            </div>
+
+            <!-- Owner Name Field -->
+            <div class="col-md-6">
+              <label for="vehicleOwner" class="form-label text-muted small fw-bold text-uppercase mb-1">Customer Owner Name</label>
+              <input type="text" id="vehicleOwner" class="form-control form-control-sm border-secondary-subtle" formControlName="vehicleOwner" placeholder="Enter owner's full name"
+                     [class.is-invalid]="vehicleForm.get('vehicleOwner')?.invalid && vehicleForm.get('vehicleOwner')?.touched">
+              <div class="invalid-feedback small">Owner identifier reference name is required.</div>
+            </div>
+
+            <!-- Vehicle Model Field -->
+            <div class="col-md-6">
+              <label for="vehicleModel" class="form-label text-muted small fw-bold text-uppercase mb-1">Vehicle Model Type</label>
+              <input type="text" id="vehicleModel" class="form-control form-control-sm border-secondary-subtle" formControlName="vehicleModel" placeholder="e.g. Honda City"
+                     [class.is-invalid]="vehicleForm.get('vehicleModel')?.invalid && vehicleForm.get('vehicleModel')?.touched">
+              <div class="invalid-feedback small">Vehicle structure model configuration is required.</div>
+            </div>
+
+            <!-- Service Type Option Selection -->
+            <div class="col-md-6">
+              <label for="serviceType" class="form-label text-muted small fw-bold text-uppercase mb-1">Maintenance Service Type</label>
+              <select id="serviceType" class="form-select form-select-sm border-secondary-subtle" formControlName="serviceType"
+                      [class.is-invalid]="vehicleForm.get('serviceType')?.invalid && vehicleForm.get('serviceType')?.touched">
+                <option value="" disabled>Select option...</option>
+                <option value="General Service">General Service</option>
+                <option value="Oil Change">Oil Change</option>
+                <option value="Brake Service">Brake Service</option>
+                <option value="Engine Service">Engine Service</option>
+                <option value="Tyre Service">Tyre Service</option>
+                <option value="Battery Service">Battery Service</option>
+              </select>
+              <div class="invalid-feedback small">Please pick an option from the maintenance list tracker.</div>
+            </div>
+
+            <!-- Service Cost Field -->
+            <div class="col-md-6">
+              <label for="serviceCost" class="form-label text-muted small fw-bold text-uppercase mb-1">Total Service Cost Billing</label>
+              <div class="input-group input-group-sm">
+                <span class="input-group-text bg-light border-secondary-subtle">₹</span>
+                <input type="number" id="serviceCost" class="form-control border-secondary-subtle" formControlName="serviceCost" placeholder="0.00" min="0"
+                       [class.is-invalid]="vehicleForm.get('serviceCost')?.invalid && vehicleForm.get('serviceCost')?.touched">
+              </div>
+              <div class="text-danger mt-1" style="font-size: 0.75rem;" *ngIf="vehicleForm.get('serviceCost')?.invalid && vehicleForm.get('serviceCost')?.touched">
+                <span *ngIf="vehicleForm.get('serviceCost')?.errors?.['required']">Cost field data input tracking is mandatory.</span>
+                <span *ngIf="vehicleForm.get('serviceCost')?.errors?.['min']">Cost computation metrics cannot represent a negative number value.</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Actions Controls Submission Row Footer -->
+          <div class="border-top mt-4 pt-3 d-flex justify-content-end gap-2 bg-white">
+            <button type="button" class="btn btn-sm btn-light border text-secondary px-3" routerLink="/vehicle/all">Cancel</button>
+            <button type="button" class="btn btn-sm btn-light border text-danger px-3" (click)="vehicleForm.reset()">Reset Fields</button>
+            <button type="submit" class="btn btn-sm btn-primary px-4 fw-semibold shadow-sm" [disabled]="vehicleForm.invalid">Save Log Record</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+</div>

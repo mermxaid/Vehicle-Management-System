@@ -1,0 +1,10 @@
+POST http://localhost:5000/api/vehicles
+Content-Type: application/json
+
+{
+  "vehicleNumber": "KA 03 EF 9012",
+  "vehicleOwner": "Amit Kumar",
+  "vehicleModel": "Maruti Swift",
+  "serviceType": "Brake Service",
+  "serviceCost": 3000
+}

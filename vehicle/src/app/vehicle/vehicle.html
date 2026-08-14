@@ -1,0 +1,104 @@
+<div class="bg-light min-vh-100 py-4">
+  <div class="container" style="max-width: 1000px;">
+
+    <!-- Workspace Master Action Header Block -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-2 border-bottom">
+      <div>
+        <h2 class="h4 fw-bold text-dark mb-1">Service Action Center</h2>
+        <p class="text-secondary small mb-0">Monitor live metrics or log new vehicle logs.</p>
+      </div>
+      <div class="mt-3 mt-md-0">
+        <a routerLink="/vehicle/add" class="btn btn-primary px-4 fw-semibold shadow-sm">
+          + Log New Service
+        </a>
+      </div>
+    </div>
+
+    <!-- Enhanced High-Contrast Colored Metric Panels -->
+    <div class="row g-3 mb-4">
+      <!-- Total Vehicles Card -->
+      <div class="col-4">
+        <div class="bg-white border-start border-primary border-4 rounded shadow-sm p-3">
+          <span class="text-uppercase text-muted fw-bold d-block" style="font-size: 0.7rem; letter-spacing: 0.5px;">Total Vehicles</span>
+          <h3 class="fw-bold text-dark mb-0 mt-1">{{ vehicles.length }}</h3>
+        </div>
+      </div>
+      <!-- Service Records Card -->
+      <div class="col-4">
+        <div class="bg-white border-start border-warning border-4 rounded shadow-sm p-3">
+          <span class="text-uppercase text-muted fw-bold d-block" style="font-size: 0.7rem; letter-spacing: 0.5px;">Active Records</span>
+          <h3 class="fw-bold text-dark mb-0 mt-1">{{ vehicles.length }}</h3>
+        </div>
+      </div>
+      <!-- Total Cost Card -->
+      <div class="col-4">
+        <div class="bg-primary text-white rounded shadow-sm p-3">
+          <span class="text-uppercase text-white-50 fw-bold d-block" style="font-size: 0.7rem; letter-spacing: 0.5px;">Total Cost Value</span>
+          <h3 class="fw-bold text-white mb-0 mt-1">₹{{ getTotalCost() | number:'1.0-2' }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Panel Grid View Container -->
+    <div class="bg-white border rounded shadow-sm overflow-hidden">
+      
+      <!-- Inside Header Actions -->
+      <div class="px-4 py-3 border-bottom d-flex align-items-center justify-content-between bg-light">
+        <span class="fw-bold text-dark small text-uppercase tracking-wider">Service Logs Book</span>
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge bg-secondary px-2 py-1.5">{{ vehicles.length }} Logs</span>
+          <button type="button" class="btn btn-sm btn-white border px-3 text-dark bg-white" (click)="addNewData()">
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Table Segment -->
+      <div *ngIf="vehicles.length > 0" class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light text-muted border-bottom small">
+            <tr>
+              <th class="ps-4 py-2.5">ID</th>
+              <th class="py-2.5">Vehicle Number</th>
+              <th class="py-2.5">Owner Name</th>
+              <th class="py-2.5">Model</th>
+              <th class="py-2.5">Service Type</th>
+              <th class="py-2.5 text-end">Cost</th>
+              <!-- Added Actions Column Header -->
+              <th class="py-2.5 text-center pe-4" style="width: 160px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let vehicle of vehicles">
+              <td class="ps-4 text-muted small">#{{ vehicle.vehicleId }}</td>
+              <td class="fw-bold text-primary">{{ vehicle.vehicleNumber | uppercase }}</td>
+              <td class="text-dark">{{ vehicle.vehicleOwner }}</td>
+              <td class="text-secondary">{{ vehicle.vehicleModel }}</td>
+              <td><span class="badge bg-primary-subtle text-primary px-2.5 py-1.5 fw-semibold">{{ vehicle.serviceType }}</span></td>
+              <td class="text-end fw-bold text-dark">₹{{ vehicle.serviceCost | number:'1.0-2' }}</td>
+              <!-- Added Action Buttons Cell with Type Error Fix -->
+              <td class="text-center pe-4">
+                <div class="d-flex justify-content-center gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-secondary px-2 py-1" (click)="editVehicle(vehicle)">
+                    Edit
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-danger px-2 py-1" (click)="deleteVehicle(vehicle.vehicleId!)">
+                    Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State View -->
+      <div *ngIf="vehicles.length === 0" class="text-center py-5 my-3">
+        <h5 class="fw-bold text-dark mb-1">No Active Service Logs</h5>
+        <p class="text-muted small mb-0">The dashboard list is empty. Click the button above to add a new profile entry.</p>
+      </div>
+
+    </div>
+
+  </div>
+</div>
